@@ -10,7 +10,7 @@ function voltar() {
       <img src="https://cinemaemcena.com.br/uploads/criticas_old/filmes-1983-cartazes-2391.jpg" onclick="mostrafilme1()">
           <img src="https://upload.wikimedia.org/wikipedia/pt/1/1d/Harry_Potter_Pedra_Filosofal_2001.jpg" onclick="mostrafilme2()">
           <img src="https://br.web.img3.acsta.net/medias/nmedia/18/90/78/52/20295598.jpg" onclick="mostrafilme3()">
-          <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/0/0d/Meangirls.jpg/245px-Meangirls.jpg" onclick="mostrafilme4()">
+          <img src="https://m.media-amazon.com/images/S/pv-target-images/070a1aed61aba55b3468421bd0957da868b2fdf82c3a518ad7016aad629bb898.jpg" onclick="mostrafilme4()">
   </div>`
 }
 
