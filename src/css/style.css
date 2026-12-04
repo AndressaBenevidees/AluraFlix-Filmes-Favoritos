@@ -216,12 +216,20 @@ footer p {
 
 @media (max-width: 768px) {
   .background-constantine {
-    background-size: 70vh 220vw;
+    background-size: 100% 100vw;
 
   }
 
   .background-harrypotter {
-    background-size: 100% 180vw;
+    background-size: 100% 100vw;
+  }
+
+  .background-meninasmalvadas {
+    background-size: 100% 100vw;
+
+    .background-opacidade {
+      background-size: 100% 100%;
+    }
   }
 
   header img {
