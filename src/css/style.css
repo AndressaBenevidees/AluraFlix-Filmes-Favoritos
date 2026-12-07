@@ -3,93 +3,85 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   font-family: 'Nunito', sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-@media(max-width:770px) {
-  body {
-    overflow: scroll;
-  }
-}
-
+/* BACKGROUNDS */
 .background-gradiente {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   background-image: url("https://bhaz.com.br/wp-content/uploads/2016/09/Interno_SalaCinema-2.jpg");
-  /* background-color: #010414ad; */
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
 }
 
 .background-opacidade {
-  height: 100vh;
-  background: linear-gradient(0.47deg, #070707 0.5%, rgba(80, 80, 80, 0.2) 99.69%);
-  background-position: center center;
+  min-height: 100vh;
+  height: auto;
+  background: linear-gradient(
+    0.47deg,
+    #070707 0.5%,
+    rgba(80, 80, 80, 0.2) 99.69%
+  );
+}
+
+.background-constantine,
+.background-harrypotter,
+.background-asvantagensdeserinvisivel,
+.background-meninasmalvadas {
+  min-height: 100vh;
+  background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
 }
 
 .background-constantine {
-  height: 100vh;
   background-image: url("https://www.farofeiros.com.br/wp-content/uploads/2005/04/Constantine-Constantemente-no-Inferno-1.jpg");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
 }
 
 .background-harrypotter {
-  height: 100vh;
   background-image: url("https://www.opovo.com.br/_midias/jpg/2021/11/03/818x460/1_harry_potter_cinemas-17407675.jpg");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
 }
 
 .background-asvantagensdeserinvisivel {
-  height: 100vh;
   background-image: url("https://m.media-amazon.com/images/S/pv-target-images/a3c6b35df8f8367f87bf4dfa0d34c01dedcd0824141139552ca34b3772fa265a.jpg");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
 }
 
 .background-meninasmalvadas {
-  height: 100vh;
   background-image: url("https://noticiasdatv.uol.com.br/media/_versions/artigos_2021/lacey-chabert-rachel-mcadams-lindsay-lohan-amanda-seyfried-meninas-malvadas-paramount-pictures_fixed_large.jpg");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
 }
 
+/* HEADER */
 header {
-  height: 20vh;
+  min-height: 15vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 1rem;
 }
 
 .aluraflix-logo {
   width: 15rem;
-  margin-bottom: 4rem;
-  margin-top: 15px;
+  margin: 0;
 }
 
+/* MAIN */
 main {
-  height: 100vh;
+  min-height: 85vh;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  margin-top: -123px;
+  padding: 1rem 0;
 }
 
 main h1 {
@@ -109,15 +101,17 @@ main img {
 main img:hover {
   cursor: pointer;
   transform: scale(1.2, 1.2);
-  transition: transform .30s ease-in-out;
+  transition: transform 0.30s ease-in-out;
 }
 
+/* CAPAS DOS FILMES */
 .filmes-capa {
   display: flex;
   justify-content: space-around;
   align-items: center;
 }
 
+/* TÍTULO E ESTRELAS */
 .titulo-estrelas-linha {
   margin-top: 7rem;
 }
@@ -142,11 +136,12 @@ main .titulo-estrelas h1 {
 
 .linha {
   width: 11.938rem;
-  height: 0rem;
+  height: 0;
   border: 0.625rem solid #B9090B;
   margin-left: 4rem;
 }
 
+/* DESCRIÇÃO */
 main h3 {
   color: #E5E5E5;
   font-weight: 600;
@@ -154,6 +149,7 @@ main h3 {
   margin-left: 4rem;
 }
 
+/* BOTÃO */
 button {
   display: flex;
   justify-content: center;
@@ -169,7 +165,7 @@ button {
 }
 
 button p {
-  font-family: 'Nunito';
+  font-family: 'Nunito', sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 1.5rem;
@@ -201,9 +197,11 @@ button:hover,
   transform: none;
 }
 
+/* FOOTER */
 footer {
   font-weight: bold;
-  height: 10vh;
+  min-height: 10vh;
+  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -214,41 +212,64 @@ footer p {
   margin: 0.5rem;
 }
 
+/* RESPONSIVIDADE - TABLETS E CELULARES */
 @media (max-width: 768px) {
-  .background-constantine {
-    background-size: 100% 100vw;
 
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  .background-harrypotter {
-    background-size: 100% 100vw;
+  /* BACKGROUNDS */
+  body.background-constantine,
+  body.background-harrypotter,
+  body.background-asvantagensdeserinvisivel,
+  body.background-meninasmalvadas {
+    min-height: 100svh;
+    background-position: center center;
+    background-attachment: scroll;
   }
 
-  .background-meninasmalvadas {
-    background-size: 100% 100vw;
-
-    .background-opacidade {
-      background-size: 100% 100%;
-    }
+  body.background-opacidade {
+    min-height: 100vh;
+    background: linear-gradient(
+      0deg,
+      rgba(7, 7, 7, 0.8),
+      rgba(7, 7, 7, 0.1)
+    );
   }
 
+  /* HEADER */
+  header {
+    min-height: auto;
+    padding: 1.5rem 0;
+  }
+
+  .aluraflix-logo,
   header img {
-    width: 15rem;
+    width: 12rem;
+    margin: 0;
   }
 
+  /* MAIN */
   main {
+    min-height: auto;
     height: auto;
+    margin: 0;
+    padding: 1rem;
     align-items: center;
-    margin: auto;
+    justify-content: center;
+    gap: 1.5rem;
   }
 
   main h1 {
     font-size: 1.5rem;
-    margin-left: 0rem;
-    margin-bottom: 1rem;
+    margin: 0 0 1rem;
+    text-align: center;
   }
 
   main img {
+    max-width: 100%;
     margin-bottom: 1.5rem;
   }
 
@@ -256,15 +277,20 @@ footer p {
     transform: none;
   }
 
+  /* CAPAS DOS FILMES */
   .filmes-capa {
     flex-direction: column;
+    gap: 1.5rem;
   }
 
+  /* TÍTULO E ESTRELAS */
   .titulo-estrelas-linha {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    margin-top: 1rem;
+    width: 100%;
   }
 
   .titulo-estrelas {
@@ -272,27 +298,36 @@ footer p {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
   }
 
   main .titulo-estrelas h1 {
     font-size: 1.7rem;
+    margin: 0;
   }
 
-  .estrelas,
-  .linha,
-  main h3,
-  button {
-    margin-left: 0;
+  .estrelas {
+    width: 7rem;
+    height: 4rem;
+    margin: 0.5rem 0;
   }
 
+  .linha {
+    width: 10rem;
+    margin: 0;
+  }
+
+  /* DESCRIÇÃO */
   main h3 {
-    margin-top: 2rem;
-    padding: 1rem;
+    margin: 1.5rem 0;
+    padding: 0 0.5rem;
     font-size: 1rem;
+    text-align: center;
   }
 
+  /* BOTÃO */
   button {
-    margin-top: 2rem;
+    margin: 1rem auto;
   }
 
   button:hover {
@@ -302,6 +337,44 @@ footer p {
   }
 
   .seta-butao {
-    margin-top: 1.5rem;
+    margin: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    min-height: 8vh;
+    height: auto;
+    padding: 1rem;
+    text-align: center;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+  .aluraflix-logo,
+  header img {
+    width: 10rem;
+  }
+
+  main .titulo-estrelas h1 {
+    font-size: 1.5rem;
+  }
+
+  main h3 {
+    font-size: 0.95rem;
+  }
+
+  main img {
+    width: 11rem;
+    height: 16rem;
+  }
+
+  button {
+    width: 10rem;
+  }
+
+  button p {
+    font-size: 1.3rem;
   }
 }

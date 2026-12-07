@@ -1,20 +1,44 @@
 function voltar() {
-  document.body.classList.remove(document.body.classList.item(1));
 
+  // Remove todas as classes de background dos filmes
+  document.body.classList.remove(
+    "background-constantine",
+    "background-harrypotter",
+    "background-asvantagensdeserinvisivel",
+    "background-meninasmalvadas"
+  );
+
+  // Restaura o background da página inicial
+  document.body.classList.add("background-gradiente");
+
+  // Recupera o conteúdo do header
   var mudaHeader = document.querySelector("header img");
   mudaHeader.classList.remove("aluraflix-logo");
 
+  // Recupera o conteúdo principal
   var mudaMain = document.querySelector("main");
-  mudaMain.innerHTML = `<h1>Minha lista de favoritos:</h1>
-  <div class="filmes-capa">
-      <img src="https://cinemaemcena.com.br/uploads/criticas_old/filmes-1983-cartazes-2391.jpg" onclick="mostrafilme1()">
-          <img src="https://upload.wikimedia.org/wikipedia/pt/1/1d/Harry_Potter_Pedra_Filosofal_2001.jpg" onclick="mostrafilme2()">
-          <img src="https://br.web.img3.acsta.net/medias/nmedia/18/90/78/52/20295598.jpg" onclick="mostrafilme3()">
-          <img src="https://m.media-amazon.com/images/S/pv-target-images/070a1aed61aba55b3468421bd0957da868b2fdf82c3a518ad7016aad629bb898.jpg" onclick="mostrafilme4()">
-  </div>`
+
+  mudaMain.innerHTML = `
+    <h1>Minha lista de favoritos:</h1>
+
+    <div class="filmes-capa">
+      <img src="https://cinemaemcena.com.br/uploads/criticas_old/filmes-1983-cartazes-2391.jpg"
+        onclick="mostrafilme1()">
+
+      <img src="https://upload.wikimedia.org/wikipedia/pt/1/1d/Harry_Potter_Pedra_Filosofal_2001.jpg"
+        onclick="mostrafilme2()">
+
+      <img src="https://br.web.img3.acsta.net/medias/nmedia/18/90/78/52/20295598.jpg"
+        onclick="mostrafilme3()">
+
+      <img src="https://m.media-amazon.com/images/S/pv-target-images/070a1aed61aba55b3468421bd0957da868b2fdf82c3a518ad7016aad629bb898.jpg"
+        onclick="mostrafilme4()">
+    </div>
+  `;
 }
 
 function mostrafilme1() {
+  document.body.classList.remove("background-gradiente");
   document.body.classList.add("background-constantine");
 
   //cria uma div e coloca um classe
@@ -48,7 +72,8 @@ function mostrafilme1() {
 }
 
 function mostrafilme2() {
-  document.body.classList.add("background-harrypotter");
+  document.body.classList.remove("background-gradiente");
+document.body.classList.add("background-harrypotter");
 
   var opacidade = document.createElement("div");
   opacidade.classList.add("background-opacidade");
@@ -77,6 +102,7 @@ function mostrafilme2() {
 }
 
 function mostrafilme3() {
+  document.body.classList.remove("background-gradiente");
   document.body.classList.add("background-asvantagensdeserinvisivel");
 
   var opacidade = document.createElement("div");
@@ -107,6 +133,7 @@ function mostrafilme3() {
 }
 
 function mostrafilme4() {
+  document.body.classList.remove("background-gradiente");
   document.body.classList.add("background-meninasmalvadas");
 
   var opacidade = document.createElement("div");
